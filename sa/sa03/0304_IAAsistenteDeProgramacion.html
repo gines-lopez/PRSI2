@@ -1,0 +1,1731 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.com/gines-lopez/PRSI2/sa/sa03/0304_IAAsistenteDeProgramacion.html">
+      
+      
+        <link rel="prev" href="0303_Alucinaciones.html">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>La IA como copiloto de programación - Programación, Redes y Sistemas Informáticos 2</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra_index.css">
+    
+      <link rel="stylesheet" href="../../css/extra_pd.css">
+    
+      <link rel="stylesheet" href="../../css/extra_general.css">
+    
+      <link rel="stylesheet" href="../../css/extra_tablasresumen.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+   <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"/><style>
+    html.glightbox-open { overflow: initial; height: 100%; }
+    .gslide-title { margin-top: 0px; user-select: text; }
+    .gslide-desc { color: #666; user-select: text; }
+    .gslide-image img { background: white; }
+    .gscrollbar-fixer { padding-right: 15px; }
+    .gdesc-inner { font-size: 0.75rem; }
+    body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color);}
+    body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color);}
+    body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color);}</style> <script src="../../assets/javascripts/glightbox.min.js"></script></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#la-ia-como-copiloto-de-programacion" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Programación, Redes y Sistemas Informáticos 2" class="md-header__button md-logo" aria-label="Programación, Redes y Sistemas Informáticos 2" data-md-component="logo">
+      
+  <img src="../../img/logofp.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Programación, Redes y Sistemas Informáticos 2
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              La IA como copiloto de programación
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="blue"  aria-label="Cambiar a modo noche"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo noche" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="blue"  aria-label="Cambiar a modo día"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo día" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Programación, Redes y Sistemas Informáticos 2" class="md-nav__button md-logo" aria-label="Programación, Redes y Sistemas Informáticos 2" data-md-component="logo">
+      
+  <img src="../../img/logofp.png" alt="logo">
+
+    </a>
+    Programación, Redes y Sistemas Informáticos 2
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SA 01. Administración de Sistemas Informáticos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SA 01. Administración de Sistemas Informáticos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa01/ResumenSA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propuesta didáctica SA 01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa01/0101_RepresentacionInfo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Representación de la información
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa01/0102_ArquitecturaPC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitectura de un computador
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa01/0103_MV.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Máquinas virtuales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa01/0104_Monitorizacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitorización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa01/0105_ComandosLinux.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandos Linux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SA 02. Programación en un lenguaje de alto nivel.
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SA 02. Programación en un lenguaje de alto nivel.
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa02/ResumenSA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propuesta didáctica SA 02
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa02/0201_ProblemaAPrograma.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Del problema al programa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa02/0202_Analizar.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analizar antes de programar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa02/0203_Variables.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables, tipos, entrada/salida y operadores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa02/0204_Condicionales.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisiones condicionales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa02/0205_Repeticion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repetición y depuración
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa02/0206_BucleFor.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bucle for
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa02/0207_CadenaTexto.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cadenas de texto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa02/0208_Listas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Listas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SA 03. Internet y los retos del siglo XXI.
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SA 03. Internet y los retos del siglo XXI.
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ResumenSA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propuesta didáctica SA 03
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="0301_QueEsLaIA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qué es la IA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="0302_EscribirBuenosPrompts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="0303_Alucinaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alucinaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La IA como copiloto de programación
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="0304_IAAsistenteDeProgramacion.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La IA como copiloto de programación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#copiloto-o-piloto-automatico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Copiloto o piloto automático?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pedir-codigo-el-prompt-de-programacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pedir código: el prompt de programación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#leer-antes-de-ejecutar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Leer antes de ejecutar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Leer antes de ejecutar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-revisar-en-el-codigo-generado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué revisar en el código generado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-return-que-se-escapa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El return que se escapa
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programar-seguro-con-ia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Programar seguro con IA
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depurar-y-explicar-en-la-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Depurar y explicar en la práctica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Depurar y explicar en la práctica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#leer-un-error-antes-de-preguntar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Leer un error antes de preguntar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pedir-una-pista-no-la-solucion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pedir una pista, no la solución
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pedir-explicaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pedir explicaciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actividades
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="la-ia-como-copiloto-de-programacion">La IA como copiloto de programación<a class="headerlink" href="#la-ia-como-copiloto-de-programacion" title="Permanent link">&para;</a></h1>
+<h2 id="copiloto-o-piloto-automatico">¿Copiloto o piloto automático?<a class="headerlink" href="#copiloto-o-piloto-automatico" title="Permanent link">&para;</a></h2>
+<p>Las IA generativas escriben código. Mucho y rápido. Para programar las usan a diario estudiantes y profesionales, ya sea en chats como Duck.ai o integradas en editores como VS Code.</p>
+<p>La pregunta no es si usarla, sino <strong>cómo</strong>. Hay dos formas muy distintas:</p>
+<ul>
+<li><strong>Copiloto:</strong> tú decides qué hacer, la IA te ayuda a hacerlo. Tú entiendes cada línea y respondes de ella.</li>
+<li><strong>Piloto automático:</strong> la IA decide y escribe, tú copias y pegas. Si funciona, genial. Si falla, no sabes por qué.</li>
+</ul>
+<p>Recuerda la sesión 3. La IA predice el código <strong>más probable</strong>, no el correcto. Se inventa funciones, mezcla versiones de Python y escribe programas que funcionan con el ejemplo fácil y fallan con el difícil. Para cazar esos errores tienes que saber programar. Por eso, mientras aprendes, la IA tiene que hacerte <strong>mejor programador</strong>, no ahorrarte serlo.</p>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Te ayuda (copiloto)</th>
+<th>Te sustituye (piloto automático)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No sabes por dónde empezar</td>
+<td>Le pides que te divida el problema en pasos</td>
+<td>Le pides el programa entero</td>
+</tr>
+<tr>
+<td>Te sale un error</td>
+<td>Le pides que te explique el mensaje y te dé una pista</td>
+<td>Pegas el código y copias el que te devuelve</td>
+</tr>
+<tr>
+<td>No entiendes un fragmento</td>
+<td>Le pides que te lo explique línea a línea</td>
+<td>Lo dejas porque "funciona"</td>
+</tr>
+<tr>
+<td>Ya tienes el programa</td>
+<td>Le pides que busque casos que no controlas</td>
+<td>Le pides que lo reescriba "mejor" sin leerlo</td>
+</tr>
+<tr>
+<td>Tienes que entregar una práctica</td>
+<td>Declaras para qué la has usado</td>
+<td>Entregas su código como si fuera tuyo</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Pregunta para pensar: si la IA escribe todo el código de tu proyecto y funciona, ¿qué has aprendido tú? ¿Y quién lo arregla el día que falle?</p>
+</blockquote>
+<h2 id="pedir-codigo-el-prompt-de-programacion">Pedir código: el prompt de programación<a class="headerlink" href="#pedir-codigo-el-prompt-de-programacion" title="Permanent link">&para;</a></h2>
+<p>Usa la estructura de la sesión 2 (rol, contexto, tarea, formato) y añade una pieza clave para programar: las <strong>restricciones</strong>. Dile qué sabes, qué versión usas y qué no quieres.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><span class="linenos" data-linenos="1 "></span>Actúa como profesor de Python de Bachillerato.
+</span><span id="__span-0-2"><span class="linenos" data-linenos="2 "></span>Contexto: sé usar variables, condicionales, bucles, listas y funciones.
+</span><span id="__span-0-3"><span class="linenos" data-linenos="3 "></span>Uso Python 3 en Thonny.
+</span><span id="__span-0-4"><span class="linenos" data-linenos="4 "></span>Tarea: escribe una función prefijo_a_mascara(prefijo) que reciba un
+</span><span id="__span-0-5"><span class="linenos" data-linenos="5 "></span>prefijo CIDR (por ejemplo, 24) y devuelva la máscara en decimal
+</span><span id="__span-0-6"><span class="linenos" data-linenos="6 "></span>(&quot;255.255.255.0&quot;).
+</span><span id="__span-0-7"><span class="linenos" data-linenos="7 "></span>Restricciones: sin librerías. Usa solo lo que sé.
+</span><span id="__span-0-8"><span class="linenos" data-linenos="8 "></span>Formato: el código comentado y 2 ejemplos de uso.
+</span></code></pre></div>
+<p>Esta es una respuesta típica:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><span class="linenos" data-linenos="1 "></span>def prefijo_a_mascara(prefijo):
+</span><span id="__span-1-2"><span class="linenos" data-linenos="2 "></span>    # Cadena de 32 bits: tantos 1 como el prefijo y el resto 0
+</span><span id="__span-1-3"><span class="linenos" data-linenos="3 "></span>    bits = &quot;1&quot; * prefijo + &quot;0&quot; * (32 - prefijo)
+</span><span id="__span-1-4"><span class="linenos" data-linenos="4 "></span>    # Trocea en 4 grupos de 8 bits y pasa cada uno a decimal
+</span><span id="__span-1-5"><span class="linenos" data-linenos="5 "></span>    octetos = [str(int(bits[i:i+8], 2)) for i in range(0, 32, 8)]
+</span><span id="__span-1-6"><span class="linenos" data-linenos="6 "></span>    return &quot;.&quot;.join(octetos)
+</span><span id="__span-1-7"><span class="linenos" data-linenos="7 "></span>
+</span><span id="__span-1-8"><span class="linenos" data-linenos="8 "></span>print(prefijo_a_mascara(24))  # 255.255.255.0
+</span><span id="__span-1-9"><span class="linenos" data-linenos="9 "></span>print(prefijo_a_mascara(20))  # 255.255.240.0
+</span></code></pre></div>
+<ul>
+<li><strong>Funciona</strong> con los dos ejemplos. Pruébalo en Thonny y lo verás.</li>
+<li><strong>No ha respetado la restricción:</strong> usa una <em>lista por comprensión</em> (<code>[... for i in ...]</code>) y <code>int(..., 2)</code>, que todavía no has visto. La IA no siempre hace caso.</li>
+<li><strong>No valida la entrada.</strong> Prueba <code>prefijo_a_mascara(33)</code>: devuelve <code>255.255.255.255</code> sin quejarse. Y <code>prefijo_a_mascara(-1)</code> devuelve <code>0.0.0.0</code>. Un resultado falso y silencioso es peor que un error.</li>
+<li>Conclusión: el código "que funciona" con el ejemplo de la IA no es código <strong>probado</strong>. Lo pruebas tú, con tus casos.</li>
+</ul>
+<h2 id="leer-antes-de-ejecutar">Leer antes de ejecutar<a class="headerlink" href="#leer-antes-de-ejecutar" title="Permanent link">&para;</a></h2>
+<p>Nunca ejecutes código que no has leído. Léelo como si lo hubiera escrito un compañero con prisa: seguramente esté casi bien, y ese "casi" es lo que tienes que encontrar.</p>
+<h3 id="que-revisar-en-el-codigo-generado">Qué revisar en el código generado<a class="headerlink" href="#que-revisar-en-el-codigo-generado" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Qué revisar</th>
+<th>Pregunta que te haces</th>
+<th>Cómo lo compruebas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>¿Hace lo que pedí?</strong></td>
+<td>¿Resuelve mi problema o uno parecido?</td>
+<td>Relee el enunciado y compara</td>
+</tr>
+<tr>
+<td><strong>Funciones y librerías</strong></td>
+<td>¿Existen de verdad?</td>
+<td><code>help()</code> en Thonny, docs.python.org, pypi.org</td>
+</tr>
+<tr>
+<td><strong>Casos límite</strong></td>
+<td>¿Qué pasa con 0, vacío, negativo, el máximo, texto raro?</td>
+<td>Pruébalos tú en la consola</td>
+</tr>
+<tr>
+<td><strong>Tipos de datos</strong></td>
+<td>¿Mezcla texto y números? <code>input()</code> siempre devuelve <code>str</code></td>
+<td><code>print(type(variable))</code></td>
+</tr>
+<tr>
+<td><strong>Flujo</strong></td>
+<td>¿Hay un <code>return</code> dentro de un bucle que corta antes de tiempo?</td>
+<td>Depurador de Thonny, paso a paso (<code>Ctrl+F5</code>, luego <code>F6</code>/<code>F7</code>)</td>
+</tr>
+<tr>
+<td><strong>Lo que no entiendes</strong></td>
+<td>¿Puedo explicar cada línea?</td>
+<td>Si no puedes, pregunta o no lo uses</td>
+</tr>
+<tr>
+<td><strong>Peligro</strong></td>
+<td>¿Borra, envía o instala algo? (<code>os.remove</code>, <code>shutil.rmtree</code>, <code>subprocess</code>, <code>pip install</code>)</td>
+<td>No lo ejecutes hasta saber exactamente qué hace</td>
+</tr>
+</tbody>
+</table>
+<h3 id="el-return-que-se-escapa">El <code>return</code> que se escapa<a class="headerlink" href="#el-return-que-se-escapa" title="Permanent link">&para;</a></h3>
+<p>Un error muy típico del código generado: parece correcto, se lee bien y falla de forma silenciosa.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><span class="linenos" data-linenos="1 "></span>def todas_aprobadas(notas):
+</span><span id="__span-2-2"><span class="linenos" data-linenos="2 "></span>    for nota in notas:
+</span><span id="__span-2-3"><span class="linenos" data-linenos="3 "></span>        if nota &lt; 5:
+</span><span id="__span-2-4"><span class="linenos" data-linenos="4 "></span>            return False
+</span><span id="__span-2-5"><span class="linenos" data-linenos="5 "></span>        return True
+</span><span id="__span-2-6"><span class="linenos" data-linenos="6 "></span>
+</span><span id="__span-2-7"><span class="linenos" data-linenos="7 "></span>print(todas_aprobadas([7, 3, 9]))  # True  ¡mal!
+</span></code></pre></div>
+<ul>
+<li>El <code>return True</code> está <strong>dentro</strong> del bucle. Solo se revisa la primera nota: si es un 7, la función contesta <code>True</code> sin mirar el 3.</li>
+<li>Va un nivel de sangría a la izquierda, fuera del <code>for</code>. Un solo tabulador cambia el resultado.</li>
+<li>Con <code>[3, 7, 9]</code> funciona. Por eso, prueba siempre <strong>varios</strong> casos, no solo el primero que se te ocurra.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Si no lo entiendes, no es tuyo</p>
+<p>Pegar código que no entiendes en tu programa es firmar un contrato sin leerlo. Si falla, no sabrás arreglarlo. Si tiene un agujero de seguridad, lo has metido tú. Y si te preguntan cómo funciona, no podrás contestar. La regla es sencilla: <strong>solo entra en tu programa el código que puedes explicar línea a línea.</strong></p>
+</div>
+<h2 id="programar-seguro-con-ia">Programar seguro con IA<a class="headerlink" href="#programar-seguro-con-ia" title="Permanent link">&para;</a></h2>
+<p>Lo que escribes en un chat de IA sale de tu ordenador y llega a los servidores de una empresa. En la sesión 6 veremos la privacidad a fondo. Por ahora, cuatro reglas para programar:</p>
+<ol>
+<li><strong>Nunca pegues secretos.</strong> Contraseñas, claves de API, <em>tokens</em>, direcciones o datos de tus compañeros. Si el código los necesita, cámbialos por un valor inventado (<code>CLAVE = "xxxx"</code>).</li>
+<li><strong>Recorta lo que pegas.</strong> Para depurar no hace falta el proyecto entero: pega la función que falla y el mensaje de error. Menos código, menos riesgo y mejores respuestas.</li>
+<li><strong>Cuidado con lo que instalas.</strong> Si la IA te dice <code>pip install algo</code>, comprueba en pypi.org que el paquete existe, quién lo mantiene y cuántas descargas tiene. Recuerda el <em>slopsquatting</em> de la sesión 3.</li>
+<li><strong>Cuidado con lo que ejecutas.</strong> Código que borra ficheros, se conecta a Internet o lanza comandos del sistema se prueba en una carpeta de pruebas, nunca en tu carpeta personal.</li>
+</ol>
+<p>Y una regla para tu cabeza: si cada vez que te atascas abres la IA, tu cerebro no entrena. Atascarse es parte de aprender. Date <strong>5 minutos</strong> de pelea tú solo antes de pedir ayuda.</p>
+<hr />
+<h2 id="depurar-y-explicar-en-la-practica">Depurar y explicar en la práctica<a class="headerlink" href="#depurar-y-explicar-en-la-practica" title="Permanent link">&para;</a></h2>
+<h3 id="leer-un-error-antes-de-preguntar">Leer un error antes de preguntar<a class="headerlink" href="#leer-un-error-antes-de-preguntar" title="Permanent link">&para;</a></h3>
+<p>Este programa lo escribió una IA. Lo ejecutas en Thonny y la primera nota que escribes provoca esto:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><span class="linenos" data-linenos="1 "></span># media.py
+</span><span id="__span-3-2"><span class="linenos" data-linenos="2 "></span>notas = input(&quot;Escribe las notas separadas por comas: &quot;)
+</span><span id="__span-3-3"><span class="linenos" data-linenos="3 "></span>lista = notas.split(&quot;,&quot;)
+</span><span id="__span-3-4"><span class="linenos" data-linenos="4 "></span>suma = 0
+</span><span id="__span-3-5"><span class="linenos" data-linenos="5 "></span>for nota in lista:
+</span><span id="__span-3-6"><span class="linenos" data-linenos="6 "></span>    suma = suma + nota
+</span><span id="__span-3-7"><span class="linenos" data-linenos="7 "></span>media = suma / len(lista)
+</span><span id="__span-3-8"><span class="linenos" data-linenos="8 "></span>print(&quot;La media es &quot; + media)
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><span class="linenos" data-linenos="1 "></span>Escribe las notas separadas por comas: 7,5,9
+</span><span id="__span-4-2"><span class="linenos" data-linenos="2 "></span>Traceback (most recent call last):
+</span><span id="__span-4-3"><span class="linenos" data-linenos="3 "></span>  File &quot;/home/alumno/media.py&quot;, line 5, in &lt;module&gt;
+</span><span id="__span-4-4"><span class="linenos" data-linenos="4 "></span>    suma = suma + nota
+</span><span id="__span-4-5"><span class="linenos" data-linenos="5 "></span>TypeError: unsupported operand type(s) for +: &#39;int&#39; and &#39;str&#39;
+</span></code></pre></div>
+<ul>
+<li>Lee el <em>traceback</em> <strong>de abajo arriba</strong>. La última línea dice <strong>qué</strong> pasa: estás sumando un <code>int</code> y un <code>str</code>.</li>
+<li>La línea de antes dice <strong>dónde</strong>: la línea 5.</li>
+<li>La causa: <code>split()</code> devuelve textos (<code>"7"</code>, <code>"5"</code>, <code>"9"</code>), no números.</li>
+<li>Pista: no hay un error, hay <strong>dos</strong>. Cuando arregles el primero, la última línea también fallará. ¿Por qué?</li>
+</ul>
+<h3 id="pedir-una-pista-no-la-solucion">Pedir una pista, no la solución<a class="headerlink" href="#pedir-una-pista-no-la-solucion" title="Permanent link">&para;</a></h3>
+<p>Si no ves el fallo, pídele ayuda a la IA, pero en <strong>modo tutor</strong>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><span class="linenos" data-linenos=" 1 "></span>Estoy aprendiendo Python en 2º de Bachillerato.
+</span><span id="__span-5-2"><span class="linenos" data-linenos=" 2 "></span>Este programa debería calcular la media de unas notas, pero da este error:
+</span><span id="__span-5-3"><span class="linenos" data-linenos=" 3 "></span>
+</span><span id="__span-5-4"><span class="linenos" data-linenos=" 4 "></span>TypeError: unsupported operand type(s) for +: &#39;int&#39; and &#39;str&#39; (línea 5)
+</span><span id="__span-5-5"><span class="linenos" data-linenos=" 5 "></span>
+</span><span id="__span-5-6"><span class="linenos" data-linenos=" 6 "></span>[pega aquí el código]
+</span><span id="__span-5-7"><span class="linenos" data-linenos=" 7 "></span>
+</span><span id="__span-5-8"><span class="linenos" data-linenos=" 8 "></span>No me des el programa corregido. Explícame qué significa el error
+</span><span id="__span-5-9"><span class="linenos" data-linenos=" 9 "></span>y dame una sola pista para que lo arregle yo.
+</span><span id="__span-5-10"><span class="linenos" data-linenos="10 "></span>Si después te pido otra pista, dámela más concreta.
+</span></code></pre></div>
+<ul>
+<li><strong>Pegas el error completo</strong>, no "no me funciona". Con el mensaje, la IA acierta mucho más.</li>
+<li><strong>Dices tu nivel</strong>, para que la explicación sea a tu medida.</li>
+<li><strong>Prohíbes la solución.</strong> Así el arreglo lo haces tú y lo entiendes.</li>
+<li>Pistas <strong>graduadas</strong>: de más general a más concreta. Pide la siguiente solo si la anterior no basta.</li>
+</ul>
+<h3 id="pedir-explicaciones">Pedir explicaciones<a class="headerlink" href="#pedir-explicaciones" title="Permanent link">&para;</a></h3>
+<p>La IA es muy buena explicando código, incluso el suyo. Úsalo para entender lo que no conoces, como la lista por comprensión de <code>prefijo_a_mascara</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><span class="linenos" data-linenos="1 "></span>Explícame línea a línea esta instrucción de Python, como si solo
+</span><span id="__span-6-2"><span class="linenos" data-linenos="2 "></span>supiera usar bucles for normales:
+</span><span id="__span-6-3"><span class="linenos" data-linenos="3 "></span>
+</span><span id="__span-6-4"><span class="linenos" data-linenos="4 "></span>octetos = [str(int(bits[i:i+8], 2)) for i in range(0, 32, 8)]
+</span><span id="__span-6-5"><span class="linenos" data-linenos="5 "></span>
+</span><span id="__span-6-6"><span class="linenos" data-linenos="6 "></span>Después, reescríbela con un bucle for normal y un append().
+</span></code></pre></div>
+<ul>
+<li>Pide que te lo explique <strong>con lo que ya sabes</strong>. Así conectas lo nuevo con lo conocido.</li>
+<li>Pedir la versión "larga" te permite <strong>comparar</strong> las dos y comprobar que hacen lo mismo.</li>
+<li>Verifica la explicación: ejecuta las dos versiones con el mismo prefijo y compara el resultado.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Prompt útil</th>
+<th>Lo que haces tú después</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pedir</strong></td>
+<td>"Escribe… usando solo… Sin librerías."</td>
+<td>Leer y probar con tus casos</td>
+</tr>
+<tr>
+<td><strong>Leer</strong></td>
+<td>"Explícame línea a línea qué hace este código."</td>
+<td>Comprobarlo con <code>print()</code> o el depurador</td>
+</tr>
+<tr>
+<td><strong>Depurar</strong></td>
+<td>"Tengo este error. No me des el código, dame una pista."</td>
+<td>Arreglarlo tú</td>
+</tr>
+<tr>
+<td><strong>Explicar</strong></td>
+<td>"Explícamelo con lo que sé y ponme un ejemplo más sencillo."</td>
+<td>Contarlo con tus palabras</td>
+</tr>
+<tr>
+<td><strong>Mejorar</strong></td>
+<td>"¿Qué casos límite no controla esta función?"</td>
+<td>Probarlos y decidir si los arreglas</td>
+</tr>
+</tbody>
+</table>
+<h2 id="actividades">Actividades<a class="headerlink" href="#actividades" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p><strong><abbr title="Actividades de clase.">AC</abbr> 313. Tres bugs, cero pistas.</strong> Una IA ha escrito esta función para validar direcciones IPv4. Tiene <strong>tres</strong> errores. Encuéntralos <strong>sin</strong> IA.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><span class="linenos" data-linenos=" 1 "></span>def es_ipv4_valida(ip):
+</span><span id="__span-7-2"><span class="linenos" data-linenos=" 2 "></span>    partes = ip.split(&quot;.&quot;)
+</span><span id="__span-7-3"><span class="linenos" data-linenos=" 3 "></span>    if len(partes) != 4:
+</span><span id="__span-7-4"><span class="linenos" data-linenos=" 4 "></span>        return False
+</span><span id="__span-7-5"><span class="linenos" data-linenos=" 5 "></span>    for parte in partes:
+</span><span id="__span-7-6"><span class="linenos" data-linenos=" 6 "></span>        numero = int(parte)
+</span><span id="__span-7-7"><span class="linenos" data-linenos=" 7 "></span>        if numero &lt; 0 or numero &gt; 256:
+</span><span id="__span-7-8"><span class="linenos" data-linenos=" 8 "></span>            return False
+</span><span id="__span-7-9"><span class="linenos" data-linenos=" 9 "></span>        return True
+</span><span id="__span-7-10"><span class="linenos" data-linenos="10 "></span>
+</span><span id="__span-7-11"><span class="linenos" data-linenos="11 "></span>print(es_ipv4_valida(&quot;192.168.1.1&quot;))
+</span><span id="__span-7-12"><span class="linenos" data-linenos="12 "></span>print(es_ipv4_valida(&quot;192.168.1.256&quot;))
+</span><span id="__span-7-13"><span class="linenos" data-linenos="13 "></span>print(es_ipv4_valida(&quot;10.0.0.300&quot;))
+</span><span id="__span-7-14"><span class="linenos" data-linenos="14 "></span>print(es_ipv4_valida(&quot;192.168.1&quot;))
+</span><span id="__span-7-15"><span class="linenos" data-linenos="15 "></span>print(es_ipv4_valida(&quot;hola.que.tal.estas&quot;))
+</span></code></pre></div>
+<ol>
+<li>Antes de ejecutar nada, escribe qué <strong>debería</strong> devolver cada <code>print</code>.</li>
+<li>Cópialo en Thonny y ejecútalo. Compara con lo que esperabas.</li>
+<li>Usa la tabla "Qué revisar en el código generado" y el depurador para localizar los tres errores.</li>
+<li>Corrige la función tú. Solo cuando la tengas, pídele a Duck.ai que la revise y compara su versión con la tuya.
+- <strong>Entrega en Aules:</strong> <code>ipv4.py</code> corregido y una tabla con cada error: línea, qué fallaba, con qué caso lo detectaste y cómo lo arreglaste.</li>
+</ol>
+</li>
+<li>
+<p><strong><abbr title="Actividades de clase.">AC</abbr> 314. La IA solo da pistas.</strong> Programa con un tutor que tiene prohibido darte la solución.</p>
+<ol>
+<li>El problema: escribe <code>es_segura(contrasena)</code>, que devuelva <code>True</code> si la contraseña tiene al menos 12 caracteres, una mayúscula, una minúscula, un número y un símbolo.</li>
+<li>Abre <a href="https://duck.ai">Duck.ai</a> y empieza el chat con el prompt en modo tutor de esta página, adaptado a este problema. Tienes un máximo de <strong>3 pistas</strong>.</li>
+<li>Pruébala con contraseñas <strong>inventadas</strong> para la ocasión. Nunca con una tuya real, ni en Thonny ni en el chat.
+- <strong>Entrega en Aules:</strong> <code>contrasena.py</code>, las pistas que te dio la IA (texto copiado) y una línea por pista explicando qué hiciste con ella.<blockquote>
+<p><strong>Reflexión:</strong> ¿te habría costado menos pedirle el código entero? ¿Lo entenderías igual de bien? ¿Para qué te ha servido de verdad?</p>
+</blockquote>
+</li>
+</ol>
+</li>
+<li>
+<p><strong><abbr title="Actividades de clase.">AC</abbr> 315. Revisión cruzada.</strong> Trabajad en pareja.</p>
+<ol>
+<li>Cada uno pide a la IA una función distinta: uno, <code>prefijo_a_mascara(prefijo)</code>; el otro, <code>contar_palabras(texto)</code>, que devuelva cuántas palabras tiene un texto.</li>
+<li>Intercambiad el código. Revisad el del compañero <strong>sin IA</strong>, con la tabla "Qué revisar en el código generado". Buscad al menos dos casos que la función no controle bien.</li>
+<li>Escribid los comentarios como os gustaría recibirlos: qué está bien, qué falla, con qué caso y una propuesta.
+- <strong>Entrega en Aules (uno por pareja):</strong> las dos funciones y vuestras dos revisiones.</li>
+</ol>
+</li>
+<li>
+<p><strong><abbr title="Actividades de profundización.">AP</abbr> 316. Pon a prueba a la IA.</strong> No te fíes: escribe pruebas antes de que la IA escriba el código.</p>
+<ol>
+<li>
+<p>Copia este probador en Thonny y guárdalo como <code>probar_ipv4.py</code>, en la misma carpeta que tu <code>ipv4.py</code> de la <abbr title="Actividades de clase.">AC</abbr> 313:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><span class="linenos" data-linenos=" 1 "></span># probar_ipv4.py
+</span><span id="__span-8-2"><span class="linenos" data-linenos=" 2 "></span>from ipv4 import es_ipv4_valida
+</span><span id="__span-8-3"><span class="linenos" data-linenos=" 3 "></span>
+</span><span id="__span-8-4"><span class="linenos" data-linenos=" 4 "></span>casos = [
+</span><span id="__span-8-5"><span class="linenos" data-linenos=" 5 "></span>    (&quot;192.168.1.1&quot;, True),
+</span><span id="__span-8-6"><span class="linenos" data-linenos=" 6 "></span>    (&quot;0.0.0.0&quot;, True),
+</span><span id="__span-8-7"><span class="linenos" data-linenos=" 7 "></span>    (&quot;255.255.255.255&quot;, True),
+</span><span id="__span-8-8"><span class="linenos" data-linenos=" 8 "></span>    (&quot;256.1.1.1&quot;, False),
+</span><span id="__span-8-9"><span class="linenos" data-linenos=" 9 "></span>    (&quot;192.168.1&quot;, False),
+</span><span id="__span-8-10"><span class="linenos" data-linenos="10 "></span>    (&quot;1.2.3.4.5&quot;, False),
+</span><span id="__span-8-11"><span class="linenos" data-linenos="11 "></span>    (&quot;a.b.c.d&quot;, False),
+</span><span id="__span-8-12"><span class="linenos" data-linenos="12 "></span>    (&quot;192..1.1&quot;, False),
+</span><span id="__span-8-13"><span class="linenos" data-linenos="13 "></span>    (&quot;-1.2.3.4&quot;, False),
+</span><span id="__span-8-14"><span class="linenos" data-linenos="14 "></span>]
+</span><span id="__span-8-15"><span class="linenos" data-linenos="15 "></span>
+</span><span id="__span-8-16"><span class="linenos" data-linenos="16 "></span>aciertos = 0
+</span><span id="__span-8-17"><span class="linenos" data-linenos="17 "></span>for ip, esperado in casos:
+</span><span id="__span-8-18"><span class="linenos" data-linenos="18 "></span>    try:
+</span><span id="__span-8-19"><span class="linenos" data-linenos="19 "></span>        obtenido = es_ipv4_valida(ip)
+</span><span id="__span-8-20"><span class="linenos" data-linenos="20 "></span>    except Exception as error:
+</span><span id="__span-8-21"><span class="linenos" data-linenos="21 "></span>        obtenido = f&quot;ERROR ({type(error).__name__})&quot;
+</span><span id="__span-8-22"><span class="linenos" data-linenos="22 "></span>    if obtenido == esperado:
+</span><span id="__span-8-23"><span class="linenos" data-linenos="23 "></span>        aciertos = aciertos + 1
+</span><span id="__span-8-24"><span class="linenos" data-linenos="24 "></span>        print(f&quot;[OK]    {ip!r}&quot;)
+</span><span id="__span-8-25"><span class="linenos" data-linenos="25 "></span>    else:
+</span><span id="__span-8-26"><span class="linenos" data-linenos="26 "></span>        print(f&quot;[FALLA] {ip!r}: esperaba {esperado}, obtengo {obtenido}&quot;)
+</span><span id="__span-8-27"><span class="linenos" data-linenos="27 "></span>
+</span><span id="__span-8-28"><span class="linenos" data-linenos="28 "></span>print(f&quot;{aciertos}/{len(casos)} pruebas superadas&quot;)
+</span></code></pre></div>
+</li>
+<li>
+<p>Añade al menos 4 casos más que creas que pueden romper la función. Comprueba que tu versión los supera todos.</p>
+</li>
+<li>Pide a dos modelos distintos de Duck.ai, en chats nuevos, la función <code>es_ipv4_valida</code>. Guarda cada una como <code>ipv4.py</code> (de una en una) y pásale tus pruebas.
+- <strong>Entrega en Aules:</strong> <code>probar_ipv4.py</code> ampliado, las dos funciones de la IA y una tabla con cuántas pruebas superó cada versión (la tuya y las dos de la IA).<blockquote>
+<p><strong>Reflexión:</strong> ¿quién ha encontrado más errores, la IA o tus pruebas? Si tienes que fiarte de algo, ¿de qué te fías?</p>
+</blockquote>
+</li>
+</ol>
+</li>
+</ul>
+<!-- Resultados de Aprendizaje & Criterios de Evaluación -->
+
+<!-- Instrumentos de Evaluación -->
+<!-- Instrumentos de Calificación -->
+<!-- Tipo de actividades -->
+<!-- Otras abreviaciones -->
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="0303_Alucinaciones.html" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Alucinaciones">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Alucinaciones
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      2026-2027 Ginés López García
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.linkedin.com/in/gineslopez/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/gines-lopez" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://gines-lopez.github.io" target="_blank" rel="noopener" title="gines-lopez.github.io" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M64 32C28.7 32 0 60.7 0 96v320c0 35.3 28.7 64 64 64h320c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64zm32 104c0-13.3 10.7-24 24-24 137 0 248 111 248 248 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-110.5-89.5-200-200-200-13.3 0-24-10.7-24-24m0 96c0-13.3 10.7-24 24-24 83.9 0 152 68.1 152 152 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-57.4-46.6-104-104-104-13.3 0-24-10.7-24-24m0 120a32 32 0 1 1 64 0 32 32 0 1 1-64 0"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/ginesenclase" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:<g.lopezgarcia2@edu.gva.es>" target="_blank" rel="noopener" title="" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["header.autohide", "toc.integrate", "navigation.indexes", "navigation.top", "navigation.tracking", "navigation.footer", "toc.follow", "content.tooltips", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(() => { lightbox.reload() });
+</script></body>
+</html>
