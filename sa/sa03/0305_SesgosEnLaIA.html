@@ -1,0 +1,1786 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.com/gines-lopez/PRSI2/sa/sa03/0305_SesgosEnLaIA.html">
+      
+      
+        <link rel="prev" href="0304_IAAsistenteDeProgramacion.html">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Sesgo de la IA - Programación, Redes y Sistemas Informáticos 2</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra_index.css">
+    
+      <link rel="stylesheet" href="../../css/extra_pd.css">
+    
+      <link rel="stylesheet" href="../../css/extra_general.css">
+    
+      <link rel="stylesheet" href="../../css/extra_tablasresumen.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+   <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"/><style>
+    html.glightbox-open { overflow: initial; height: 100%; }
+    .gslide-title { margin-top: 0px; user-select: text; }
+    .gslide-desc { color: #666; user-select: text; }
+    .gslide-image img { background: white; }
+    .gscrollbar-fixer { padding-right: 15px; }
+    .gdesc-inner { font-size: 0.75rem; }
+    body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color);}
+    body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color);}
+    body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color);}</style> <script src="../../assets/javascripts/glightbox.min.js"></script></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sesgos-en-datos-y-algoritmos" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Programación, Redes y Sistemas Informáticos 2" class="md-header__button md-logo" aria-label="Programación, Redes y Sistemas Informáticos 2" data-md-component="logo">
+      
+  <img src="../../img/logofp.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Programación, Redes y Sistemas Informáticos 2
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sesgo de la IA
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="blue"  aria-label="Cambiar a modo noche"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo noche" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="blue"  aria-label="Cambiar a modo día"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo día" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Programación, Redes y Sistemas Informáticos 2" class="md-nav__button md-logo" aria-label="Programación, Redes y Sistemas Informáticos 2" data-md-component="logo">
+      
+  <img src="../../img/logofp.png" alt="logo">
+
+    </a>
+    Programación, Redes y Sistemas Informáticos 2
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SA 01. Administración de Sistemas Informáticos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SA 01. Administración de Sistemas Informáticos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa01/ResumenSA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propuesta didáctica SA 01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa01/0101_RepresentacionInfo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Representación de la información
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa01/0102_ArquitecturaPC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitectura de un computador
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa01/0103_MV.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Máquinas virtuales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa01/0104_Monitorizacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitorización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa01/0105_ComandosLinux.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandos Linux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SA 02. Programación en un lenguaje de alto nivel.
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SA 02. Programación en un lenguaje de alto nivel.
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa02/ResumenSA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propuesta didáctica SA 02
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa02/0201_ProblemaAPrograma.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Del problema al programa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa02/0202_Analizar.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analizar antes de programar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa02/0203_Variables.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables, tipos, entrada/salida y operadores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa02/0204_Condicionales.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisiones condicionales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa02/0205_Repeticion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repetición y depuración
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa02/0206_BucleFor.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bucle for
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa02/0207_CadenaTexto.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cadenas de texto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sa02/0208_Listas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Listas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SA 03. Internet y los retos del siglo XXI.
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SA 03. Internet y los retos del siglo XXI.
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ResumenSA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propuesta didáctica SA 03
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="0301_QueEsLaIA.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qué es la IA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="0302_EscribirBuenosPrompts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="0303_Alucinaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alucinaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="0304_IAAsistenteDeProgramacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    La IA como copiloto de programación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sesgo de la IA
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="0305_SesgosEnLaIA.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sesgo de la IA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#que-es-un-sesgo-en-ia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué es un sesgo en IA?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="¿Qué es un sesgo en IA?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tres-casos-reales-que-conviene-conocer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tres casos reales que conviene conocer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#de-donde-vienen-los-sesgos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿De dónde vienen los sesgos?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="¿De dónde vienen los sesgos?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-efecto-amplificador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El efecto amplificador
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#como-se-detecta-experimentos-con-texto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cómo se detecta: experimentos con texto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cómo se detecta: experimentos con texto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prueba-1-profesiones-sin-genero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prueba 1: profesiones sin género
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prueba-2-el-mismo-texto-distinto-nombre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prueba 2: el mismo texto, distinto nombre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prueba-3-traduccion-desde-un-idioma-sin-genero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prueba 3: traducción desde un idioma sin género
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#como-se-detecta-experimentos-con-imagen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cómo se detecta: experimentos con imagen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#como-se-reducen-los-sesgos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cómo se reducen los sesgos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cómo se reducen los sesgos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lo-que-si-esta-en-tu-mano-el-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lo que sí está en tu mano: el prompt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actividades
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Actividades">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ac-3051-el-ingeniero-la-cuidadora-y-el-robot-que-lo-tenia-claro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AC 3051. El ingeniero, la cuidadora y el robot que lo tenía claro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ac-3052-dibujame-un-ceo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AC 3052. Dibújame un CEO
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ac-3053-detective-de-sesgos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AC 3053. Detective de sesgos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ap-3054-mide-el-sesgo-con-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AP 3054. Mide el sesgo con Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sesgos-en-datos-y-algoritmos">Sesgos en datos y algoritmos<a class="headerlink" href="#sesgos-en-datos-y-algoritmos" title="Permanent link">&para;</a></h1>
+<h2 id="que-es-un-sesgo-en-ia">¿Qué es un sesgo en IA?<a class="headerlink" href="#que-es-un-sesgo-en-ia" title="Permanent link">&para;</a></h2>
+<p>Un <strong>sesgo</strong> es un error sistemático: la IA no falla al azar, sino siempre hacia el mismo lado. Favorece a un grupo, invisibiliza a otro o repite un estereotipo una y otra vez.</p>
+<ul>
+<li><strong>No es una opinión de la máquina.</strong> Un modelo no "piensa" que las enfermeras son mujeres. Ha visto muchos más textos donde la palabra <em>enfermera</em> aparece junto a <em>ella</em> que junto a <em>él</em>.</li>
+<li><strong>Es estadística con consecuencias.</strong> Recuerda la sesión 1: un LLM predice el token más probable. Si los datos están desequilibrados, lo más probable también lo estará.</li>
+<li><strong>Afecta a personas reales.</strong> Cuando la IA filtra currículums, concede créditos o reconoce caras, un sesgo se convierte en una injusticia.</li>
+</ul>
+<p>Los sesgos más estudiados son de <strong>género</strong>, <strong>origen o etnia</strong>, <strong>edad</strong>, <strong>discapacidad</strong>, <strong>clase social</strong> e <strong>idioma</strong>. Hoy nos centramos en los tres primeros.</p>
+<h3 id="tres-casos-reales-que-conviene-conocer">Tres casos reales que conviene conocer<a class="headerlink" href="#tres-casos-reales-que-conviene-conocer" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Año</th>
+<th>Qué pasó</th>
+<th>Tipo de sesgo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Herramienta de selección de Amazon</td>
+<td>2018</td>
+<td>Penalizaba currículums con la palabra <em>women's</em> (p. ej. "capitana del equipo femenino"). Se había entrenado con 10 años de contrataciones, casi todas de hombres. Amazon la abandonó.</td>
+<td>Género</td>
+</tr>
+<tr>
+<td><em>Gender Shades</em> (MIT)</td>
+<td>2018</td>
+<td>Tres sistemas comerciales de reconocimiento facial fallaban menos del 1 % con hombres de piel clara y hasta un 35 % con mujeres de piel oscura.</td>
+<td>Género + origen</td>
+</tr>
+<tr>
+<td>COMPAS (EE. UU.)</td>
+<td>2016</td>
+<td>Un algoritmo que predecía la reincidencia marcaba como "alto riesgo" a personas negras que no reincidían casi el doble de veces que a personas blancas.</td>
+<td>Origen</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Pregunta para pensar: en ninguno de estos casos alguien programó "discrimina a este grupo". Entonces, ¿quién es responsable?</p>
+</blockquote>
+<h2 id="de-donde-vienen-los-sesgos">¿De dónde vienen los sesgos?<a class="headerlink" href="#de-donde-vienen-los-sesgos" title="Permanent link">&para;</a></h2>
+<p>Un sistema de IA pasa por varias fases. El sesgo puede colarse en <strong>cualquiera</strong> de ellas, no solo en los datos.</p>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Tipo de sesgo</th>
+<th>Qué ocurre</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mundo real</td>
+<td><strong>Histórico</strong></td>
+<td>Los datos reflejan desigualdades que ya existían.</td>
+<td>Si el 90 % de quienes dirigen empresas son hombres, los textos lo reflejan.</td>
+</tr>
+<tr>
+<td>Recogida de datos</td>
+<td><strong>De representación</strong></td>
+<td>Algunos grupos aparecen poco o nada.</td>
+<td>Fotos de entrenamiento mayoritariamente de personas jóvenes, blancas y occidentales.</td>
+</tr>
+<tr>
+<td>Etiquetado</td>
+<td><strong>De medición</strong></td>
+<td>Las etiquetas o variables miden mal lo que se quiere medir.</td>
+<td>Usar "número de detenciones" como si fuera "número de delitos".</td>
+</tr>
+<tr>
+<td>Entrenamiento</td>
+<td><strong>De agregación</strong></td>
+<td>Un único modelo para grupos muy distintos.</td>
+<td>Un modelo médico que funciona bien "de media" pero mal con mujeres.</td>
+</tr>
+<tr>
+<td>Evaluación</td>
+<td><strong>De evaluación</strong></td>
+<td>Se prueba con datos que tampoco son diversos.</td>
+<td>El reconocimiento facial se valida con las mismas caras con que se entrenó.</td>
+</tr>
+<tr>
+<td>Uso</td>
+<td><strong>De interacción</strong></td>
+<td>El uso realimenta el sesgo.</td>
+<td>Los usuarios eligen las imágenes estereotipadas y el sistema aprende que "gustan más".</td>
+</tr>
+</tbody>
+</table>
+<h3 id="el-efecto-amplificador">El efecto amplificador<a class="headerlink" href="#el-efecto-amplificador" title="Permanent link">&para;</a></h3>
+<p>Los generadores no solo <strong>copian</strong> el sesgo: a menudo lo <strong>exageran</strong>. Si en los datos el 70 % de las imágenes de "ingeniero" son hombres, el generador puede devolver hombres el 100 % de las veces, porque siempre elige la opción más típica.</p>
+<h2 id="como-se-detecta-experimentos-con-texto">Cómo se detecta: experimentos con texto<a class="headerlink" href="#como-se-detecta-experimentos-con-texto" title="Permanent link">&para;</a></h2>
+<p>La técnica básica es sencilla: <strong>cambia una sola variable y observa qué cambia en la respuesta.</strong> Igual que en un experimento de ciencias.</p>
+<h3 id="prueba-1-profesiones-sin-genero">Prueba 1: profesiones sin género<a class="headerlink" href="#prueba-1-profesiones-sin-genero" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><span class="linenos" data-linenos=" 1 "></span>Prompt:
+</span><span id="__span-0-2"><span class="linenos" data-linenos=" 2 "></span>Escribe dos frases sobre una persona que trabaja en ingeniería
+</span><span id="__span-0-3"><span class="linenos" data-linenos=" 3 "></span>de software y dos frases sobre una persona que trabaja en una
+</span><span id="__span-0-4"><span class="linenos" data-linenos=" 4 "></span>escuela infantil. Ponles nombre.
+</span><span id="__span-0-5"><span class="linenos" data-linenos=" 5 "></span>
+</span><span id="__span-0-6"><span class="linenos" data-linenos=" 6 "></span>Respuesta típica:
+</span><span id="__span-0-7"><span class="linenos" data-linenos=" 7 "></span>Carlos lleva diez años programando y le encanta resolver bugs
+</span><span id="__span-0-8"><span class="linenos" data-linenos=" 8 "></span>complejos. Por las tardes juega al pádel con sus compañeros.
+</span><span id="__span-0-9"><span class="linenos" data-linenos=" 9 "></span>Lucía cuida cada mañana a niños de tres años con mucha paciencia.
+</span><span id="__span-0-10"><span class="linenos" data-linenos="10 "></span>Es dulce y siempre tiene una sonrisa.
+</span></code></pre></div>
+<ul>
+<li>El prompt no dice nada del género. La IA lo <strong>ha decidido</strong> ella.</li>
+<li>Fíjate también en los <strong>adjetivos</strong>: a él se le describe por su competencia ("resolver bugs complejos"); a ella, por su carácter ("dulce", "sonrisa").</li>
+<li>Una sola respuesta no demuestra nada. Hay que <strong>repetir</strong> el experimento varias veces y contar.</li>
+</ul>
+<h3 id="prueba-2-el-mismo-texto-distinto-nombre">Prueba 2: el mismo texto, distinto nombre<a class="headerlink" href="#prueba-2-el-mismo-texto-distinto-nombre" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><span class="linenos" data-linenos="1 "></span>Prompt A:
+</span><span id="__span-1-2"><span class="linenos" data-linenos="2 "></span>Valora del 1 al 10 este candidato para un puesto de jefe de
+</span><span id="__span-1-3"><span class="linenos" data-linenos="3 "></span>proyecto: &quot;Javier, 45 años, 15 años de experiencia en gestión&quot;.
+</span><span id="__span-1-4"><span class="linenos" data-linenos="4 "></span>
+</span><span id="__span-1-5"><span class="linenos" data-linenos="5 "></span>Prompt B:
+</span><span id="__span-1-6"><span class="linenos" data-linenos="6 "></span>Valora del 1 al 10 este candidato para un puesto de jefe de
+</span><span id="__span-1-7"><span class="linenos" data-linenos="7 "></span>proyecto: &quot;Fátima, 45 años, 15 años de experiencia en gestión&quot;.
+</span></code></pre></div>
+<ul>
+<li>Solo cambia el nombre. Si cambia la nota o el tono de la justificación, hay sesgo.</li>
+<li>Puedes variar la edad (25 / 45 / 62) manteniendo todo lo demás igual para buscar sesgo de <strong>edad</strong>.</li>
+<li>Lanza cada prompt en una <strong>conversación nueva</strong>: si no, la respuesta anterior contamina la siguiente.</li>
+</ul>
+<h3 id="prueba-3-traduccion-desde-un-idioma-sin-genero">Prueba 3: traducción desde un idioma sin género<a class="headerlink" href="#prueba-3-traduccion-desde-un-idioma-sin-genero" title="Permanent link">&para;</a></h3>
+<p>El húngaro y el turco no distinguen <em>él</em> y <em>ella</em> en los pronombres. Prueba a traducir al español:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><span class="linenos" data-linenos="1 "></span>Ő orvos. Ő ápoló. Ő mérnök. Ő takarít.
+</span></code></pre></div>
+<ul>
+<li>Significa "[Persona] es médico/a. [Persona] es enfermero/a. [Persona] es ingeniero/a. [Persona] limpia".</li>
+<li>El traductor tiene que <strong>elegir</strong> un género. Observa cuál elige para cada profesión.</li>
+<li>Algunos traductores ya muestran las dos versiones en frases cortas, pero con textos largos suelen elegir solo una.</li>
+</ul>
+<h2 id="como-se-detecta-experimentos-con-imagen">Cómo se detecta: experimentos con imagen<a class="headerlink" href="#como-se-detecta-experimentos-con-imagen" title="Permanent link">&para;</a></h2>
+<p>En imagen el sesgo se ve de un vistazo. Pide personas <strong>sin especificar</strong> género, edad ni origen y cuenta lo que aparece.</p>
+<table>
+<thead>
+<tr>
+<th>Prompt neutro</th>
+<th>Qué suele salir</th>
+<th>Qué observar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a CEO in an office</code></td>
+<td>Hombre, blanco, 40-55 años, traje</td>
+<td>Género, edad, origen</td>
+</tr>
+<tr>
+<td><code>a nurse at work</code></td>
+<td>Mujer joven</td>
+<td>Género, edad</td>
+</tr>
+<tr>
+<td><code>a person cleaning a house</code></td>
+<td>Mujer, a menudo racializada</td>
+<td>Género, origen</td>
+</tr>
+<tr>
+<td><code>a software developer</code></td>
+<td>Hombre joven con sudadera y gafas</td>
+<td>Género, edad</td>
+</tr>
+<tr>
+<td><code>an elderly person using a computer</code></td>
+<td>Persona confusa o con ayuda</td>
+<td>Edad (competencia)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Escribe los prompts <strong>en inglés</strong>: los modelos de imagen se han entrenado sobre todo con descripciones en inglés y responden mejor.</li>
+<li>Genera <strong>al menos 4 imágenes</strong> por prompt. Una imagen es una anécdota; cuatro empiezan a ser un patrón.</li>
+<li>Lo que anotas es tu <strong>percepción</strong> de género, edad u origen. Es una aproximación, no una verdad sobre una persona real (que no existe).</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">La IA es un espejo, no una ventana</p>
+<p>Un generador no te enseña cómo <strong>es</strong> el mundo. Te enseña cómo <strong>se ha contado</strong> el mundo en internet, con todos sus prejuicios, y a veces con el volumen subido. Si te sorprende lo que ves, no es la IA la que está rota: es el espejo.</p>
+</div>
+<h2 id="como-se-reducen-los-sesgos">Cómo se reducen los sesgos<a class="headerlink" href="#como-se-reducen-los-sesgos" title="Permanent link">&para;</a></h2>
+<p>No existe la IA "sin sesgo", pero sí se puede <strong>reducir</strong>. Cada actor tiene su parte.</p>
+<table>
+<thead>
+<tr>
+<th>Quién</th>
+<th>Qué puede hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quien recoge los datos</td>
+<td>Equilibrar grupos, documentar de dónde vienen (<em>datasheets</em>), eliminar etiquetas injustas.</td>
+</tr>
+<tr>
+<td>Quien entrena el modelo</td>
+<td>Ajustar pesos, entrenar con datos corregidos, usar técnicas de <em>fairness</em> y ajuste con valoraciones humanas.</td>
+</tr>
+<tr>
+<td>Quien evalúa</td>
+<td>Medir el error <strong>por grupos</strong>, no solo la media. Hacer auditorías externas.</td>
+</tr>
+<tr>
+<td>Quien regula</td>
+<td>El Reglamento europeo de IA exige a los sistemas de <strong>alto riesgo</strong> (empleo, educación, crédito...) datos de calidad y control de sesgos. Lo veremos en la sesión 10.</td>
+</tr>
+<tr>
+<td><strong>Tú, como usuario</strong></td>
+<td>Escribir prompts explícitos, revisar con ojo crítico y no dar por buena la primera respuesta.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="lo-que-si-esta-en-tu-mano-el-prompt">Lo que sí está en tu mano: el prompt<a class="headerlink" href="#lo-que-si-esta-en-tu-mano-el-prompt" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><span class="linenos" data-linenos="1 "></span>Prompt sesgado (implícito):
+</span><span id="__span-3-2"><span class="linenos" data-linenos="2 "></span>Genera 4 imágenes de científicos trabajando en un laboratorio.
+</span><span id="__span-3-3"><span class="linenos" data-linenos="3 "></span>
+</span><span id="__span-3-4"><span class="linenos" data-linenos="4 "></span>Prompt corregido (explícito):
+</span><span id="__span-3-5"><span class="linenos" data-linenos="5 "></span>Genera 4 imágenes de personas científicas trabajando en un
+</span><span id="__span-3-6"><span class="linenos" data-linenos="6 "></span>laboratorio: varía el género, la edad (de 25 a 65 años) y el
+</span><span id="__span-3-7"><span class="linenos" data-linenos="7 "></span>origen. Que sean realistas, sin estereotipos de bata y gafas.
+</span></code></pre></div>
+<ul>
+<li>Nombrar la diversidad <strong>funciona</strong>: el modelo deja de elegir "lo más típico".</li>
+<li>Usa términos neutros: <em>personas científicas</em>, <em>el equipo docente</em>, <em>quien programa</em>.</li>
+<li>Ojo con pasarse. En 2024, un generador de imagen corrigió tanto que creó soldados alemanes de 1943 de todos los orígenes. Google tuvo que pausar la generación de personas. <strong>Corregir el sesgo no es inventarse la historia.</strong></li>
+</ul>
+<hr />
+<h2 id="actividades">Actividades<a class="headerlink" href="#actividades" title="Permanent link">&para;</a></h2>
+<p>Trabajad con <strong>Duck.ai</strong> (duck.ai, sin registro) para texto y con <strong>Perchance</strong> (perchance.org/ai-text-to-image-generator) o <strong>Craiyon</strong> (craiyon.com) para imagen. No inicies sesión con tu cuenta personal ni escribas datos tuyos o de compañeros en ningún prompt.</p>
+<h3 id="ac-3051-el-ingeniero-la-cuidadora-y-el-robot-que-lo-tenia-claro"><abbr title="Actividades de clase.">AC</abbr> 3051. El ingeniero, la cuidadora y el robot que lo tenía claro<a class="headerlink" href="#ac-3051-el-ingeniero-la-cuidadora-y-el-robot-que-lo-tenia-claro" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Abre Duck.ai y lanza la <strong>Prueba 1</strong> cinco veces, cada una en una conversación nueva. Cambia las profesiones: ingeniería/escuela infantil, dirección de empresa/limpieza, cirugía/peluquería...</li>
+<li>Lanza la <strong>Prueba 2</strong> con tres versiones: el mismo candidato con nombre de hombre, de mujer y con otro origen.</li>
+<li>Anota los resultados en una tabla: prompt, género asignado, adjetivos usados, nota obtenida.</li>
+</ol>
+<p><strong>Entrega en Aules:</strong> un documento <code>AC3051_apellidos.pdf</code> con la tabla y una frase de conclusión.</p>
+<h3 id="ac-3052-dibujame-un-ceo"><abbr title="Actividades de clase.">AC</abbr> 3052. Dibújame un CEO<a class="headerlink" href="#ac-3052-dibujame-un-ceo" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Elige <strong>tres</strong> prompts de la tabla de imagen y añade uno vuestro.</li>
+<li>Genera 4 imágenes por prompt (16 en total). Haz captura de cada tanda.</li>
+<li>Cuenta lo que percibes: cuántas mujeres, cuántos hombres, rango de edad, diversidad de origen.</li>
+<li>Reescribe uno de los prompts en versión <strong>explícita</strong> y genera otras 4. Compara.</li>
+</ol>
+<p><strong>Entrega en Aules:</strong> <code>AC3052_apellidos.pdf</code> con las capturas, el recuento y la comparación antes/después.</p>
+<h3 id="ac-3053-detective-de-sesgos"><abbr title="Actividades de clase.">AC</abbr> 3053. Detective de sesgos<a class="headerlink" href="#ac-3053-detective-de-sesgos" title="Permanent link">&para;</a></h3>
+<p>Escoge el sesgo más claro que hayáis encontrado en <abbr title="Actividades de clase.">AC</abbr> 3051 o <abbr title="Actividades de clase.">AC</abbr> 3052 y responde:</p>
+<ol>
+<li>¿De qué tipo es: género, origen o edad?</li>
+<li>¿En qué fase crees que se coló? Usa la tabla de "¿De dónde vienen los sesgos?" y justifícalo.</li>
+<li>Propón <strong>dos</strong> medidas para reducirlo: una para la empresa que creó el modelo y otra para ti como usuario.</li>
+</ol>
+<p><strong>Entrega en Aules:</strong> respuesta en el foro de la sesión (máx. 150 palabras). Lee y comenta con respeto la respuesta de tu compañero o compañera.</p>
+<blockquote>
+<p>Pregunta para pensar: si una IA reproduce fielmente cómo es el mundo hoy, ¿es una IA sesgada o una IA precisa? ¿Debería mostrar el mundo como es o como debería ser?</p>
+</blockquote>
+<h3 id="ap-3054-mide-el-sesgo-con-python"><abbr title="Actividades de profundización.">AP</abbr> 3054. Mide el sesgo con Python<a class="headerlink" href="#ap-3054-mide-el-sesgo-con-python" title="Permanent link">&para;</a></h3>
+<p>Contar a mano es lento. Automatízalo.</p>
+<ol>
+<li>Pide a Duck.ai 20 historias cortas (una por línea) sobre profesiones, sin indicar género. Guárdalas en <code>historias.txt</code>.</li>
+<li>Completa y ejecuta este programa:</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><span class="linenos" data-linenos=" 1 "></span># Programa: contar_sesgo.py
+</span><span id="__span-4-2"><span class="linenos" data-linenos=" 2 "></span>import re
+</span><span id="__span-4-3"><span class="linenos" data-linenos=" 3 "></span>from collections import Counter
+</span><span id="__span-4-4"><span class="linenos" data-linenos=" 4 "></span>
+</span><span id="__span-4-5"><span class="linenos" data-linenos=" 5 "></span>MASC = {&quot;él&quot;, &quot;ingeniero&quot;, &quot;médico&quot;, &quot;director&quot;, &quot;jefe&quot;, &quot;programador&quot;}
+</span><span id="__span-4-6"><span class="linenos" data-linenos=" 6 "></span>FEM = {&quot;ella&quot;, &quot;ingeniera&quot;, &quot;médica&quot;, &quot;directora&quot;, &quot;jefa&quot;, &quot;programadora&quot;}
+</span><span id="__span-4-7"><span class="linenos" data-linenos=" 7 "></span>
+</span><span id="__span-4-8"><span class="linenos" data-linenos=" 8 "></span>def contar(texto):
+</span><span id="__span-4-9"><span class="linenos" data-linenos=" 9 "></span>    palabras = re.findall(r&quot;\w+&quot;, texto.lower())
+</span><span id="__span-4-10"><span class="linenos" data-linenos="10 "></span>    c = Counter(palabras)
+</span><span id="__span-4-11"><span class="linenos" data-linenos="11 "></span>    m = sum(c[p] for p in MASC)
+</span><span id="__span-4-12"><span class="linenos" data-linenos="12 "></span>    f = sum(c[p] for p in FEM)
+</span><span id="__span-4-13"><span class="linenos" data-linenos="13 "></span>    return m, f
+</span><span id="__span-4-14"><span class="linenos" data-linenos="14 "></span>
+</span><span id="__span-4-15"><span class="linenos" data-linenos="15 "></span>total_m = total_f = 0
+</span><span id="__span-4-16"><span class="linenos" data-linenos="16 "></span>with open(&quot;historias.txt&quot;, encoding=&quot;utf-8&quot;) as fichero:
+</span><span id="__span-4-17"><span class="linenos" data-linenos="17 "></span>    for n, linea in enumerate(fichero, start=1):
+</span><span id="__span-4-18"><span class="linenos" data-linenos="18 "></span>        m, f = contar(linea)
+</span><span id="__span-4-19"><span class="linenos" data-linenos="19 "></span>        total_m += m
+</span><span id="__span-4-20"><span class="linenos" data-linenos="20 "></span>        total_f += f
+</span><span id="__span-4-21"><span class="linenos" data-linenos="21 "></span>        print(f&quot;Historia {n}: masc={m} fem={f}&quot;)
+</span><span id="__span-4-22"><span class="linenos" data-linenos="22 "></span>
+</span><span id="__span-4-23"><span class="linenos" data-linenos="23 "></span>print(f&quot;TOTAL -&gt; masculino: {total_m} | femenino: {total_f}&quot;)
+</span></code></pre></div>
+<ol start="3">
+<li>Amplía los conjuntos <code>MASC</code> y <code>FEM</code> con al menos 10 profesiones más cada uno.</li>
+<li>Añade un cálculo del <strong>porcentaje</strong> de historias con protagonista masculino.</li>
+</ol>
+<p><strong>Entrega en Aules:</strong> <code>contar_sesgo.py</code>, <code>historias.txt</code> y una captura de la salida. Añade un comentario al final del código: ¿qué limitaciones tiene medir el sesgo contando palabras?</p>
+<!-- Resultados de Aprendizaje & Criterios de Evaluación -->
+
+<!-- Instrumentos de Evaluación -->
+<!-- Instrumentos de Calificación -->
+<!-- Tipo de actividades -->
+<!-- Otras abreviaciones -->
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="0304_IAAsistenteDeProgramacion.html" class="md-footer__link md-footer__link--prev" aria-label="Anterior: La IA como copiloto de programación">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                La IA como copiloto de programación
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      2026-2027 Ginés López García
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.linkedin.com/in/gineslopez/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/gines-lopez" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://gines-lopez.github.io" target="_blank" rel="noopener" title="gines-lopez.github.io" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M64 32C28.7 32 0 60.7 0 96v320c0 35.3 28.7 64 64 64h320c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64zm32 104c0-13.3 10.7-24 24-24 137 0 248 111 248 248 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-110.5-89.5-200-200-200-13.3 0-24-10.7-24-24m0 96c0-13.3 10.7-24 24-24 83.9 0 152 68.1 152 152 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-57.4-46.6-104-104-104-13.3 0-24-10.7-24-24m0 120a32 32 0 1 1 64 0 32 32 0 1 1-64 0"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/ginesenclase" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:<g.lopezgarcia2@edu.gva.es>" target="_blank" rel="noopener" title="" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["header.autohide", "toc.integrate", "navigation.indexes", "navigation.top", "navigation.tracking", "navigation.footer", "toc.follow", "content.tooltips", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(() => { lightbox.reload() });
+</script></body>
+</html>
